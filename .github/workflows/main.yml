@@ -1,0 +1,26 @@
+name: Global_Stream_Updater
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Setup AI Environment
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.x'
+      - name: Execute Scraper
+        run: |
+          pip install requests
+          python main.py
+      - name: Push Updates to Global Network
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "AETHER-BOT"
+          git add live_global.m3u
+          git commit -m "Real-time Update" || exit 0
+          git push
+          
